@@ -1,0 +1,76 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}Chetan Balpande — ECE Student &amp; Developer{% endblock %}</title>
+    <meta
+      name="description"
+      content="{% block description %}Chetan Balpande, first-year ECE student at Ramdeobaba University in Nagpur. Explore my journey in Python, full-stack development and electronics, and try my interactive signal lab.{% endblock %}"
+    />
+    <meta name="theme-color" content="#f8f7f2" />
+    <script>
+      try {
+        const choice = localStorage.getItem("portfolio-theme");
+        if (choice === "dark" || choice === "light") document.documentElement.dataset.theme = choice;
+      } catch {}
+      if (!document.documentElement.dataset.theme) {
+        document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    </script>
+    <link rel="icon" href="{% static 'assets/mark.svg' %}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+    <script src="{% static 'shared.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.4 8.4v10.2h3.2V9.4Zm1.6-5a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7Zm3.9 5v10.2h3.2v-5c0-1.4.26-2.74 2.01-2.74 1.72 0 1.74 1.6 1.74 2.84v4.9H20v-5.55c0-2.73-.59-4.93-3.83-4.93-1.56 0-2.62.86-3.05 1.68h-.04V9.4Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a href="{% if on_tools %}{% url 'home' %}{% endif %}#home" class="brand" aria-label="Chetan Balpande, home">CB<span>.</span></a>
+        <nav id="navigation" aria-label="Main">
+          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#home" {% if not on_tools %}aria-current="location"{% endif %}>Home</a>
+          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#about">About</a>
+          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#experience">Experience</a>
+          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#projects">Projects</a>
+          <a href="{% url 'tools' %}" {% if on_tools %}aria-current="page"{% endif %}>Tools</a>
+        </nav>
+        <button id="theme" aria-label="Switch to dark mode" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="btn dark" href="{% if on_tools %}{% url 'home' %}{% endif %}#contact"
+          >Let’s talk <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    {% block body %}{% endblock %}
+  </body>
+</html>

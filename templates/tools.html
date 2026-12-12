@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tools &amp; components — Chetan Balpande{% endblock %}
+{% block description %}The boards, sensors, Spark-E components, engineering software and web technologies I know.{% endblock %}
+{% block scripts %}<script src="{% static 'tools.js' %}" defer></script>{% endblock %}
+{% block body %}
+  {% include "tool-icons.html" %}
+  <main class="wrap toolkit" id="main">
+    <div class="tool-intro">
+      <div>
+        <p class="kicker">My toolkit</p>
+        <h1>Tools &amp;<br>components<span>.</span></h1>
+        <p class="lead">The electronics and software I’m familiar with, from individual circuit components to full-stack web development.</p>
+      </div>
+      {% include "chip.html" %}
+    </div>
+    <div class="tool-controls" hidden>
+      <div class="filters" role="group" aria-label="Filter tools by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {% for category, entries in groups %}
+        <button type="button" data-filter="{{ category.value }}" aria-pressed="false">{{ category.label }}</button>
+        {% endfor %}
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="Search tools" aria-label="Search tools and components" maxlength="80">
+      </label>
+    </div>
+    <p class="result-count" role="status"></p>
+    <div id="inventory">
+      {% for category, entries in groups %}
+      <section class="tool-section" data-category="{{ category.value }}" aria-labelledby="{{ category.value }}">
+        <div class="group-title">
+          <h2 id="{{ category.value }}">{{ category.label }}<span>.</span></h2>
+        </div>
+        <div class="tool-grid">
+          {% for tool in entries %}
+            <div class="tool-entry">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#icon-{{ tool.icon|default:'chip' }}"/></svg>
+              <h3>{{ tool.name }}</h3>
+              <p>{{ tool.description }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% empty %}<p>New entries coming soon.</p>{% endfor %}
+    </div>
+    <div id="empty" hidden>No tools match this search. <button type="button">Clear filters</button></div>
+  </main>
+  <footer class="wrap toolkit-footer">
+    <div class="bottom">
+      <a href="{% url 'home' %}#projects">See my projects ↗</a>
+      <a href="#main">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | Chetan Balpande{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>{% endblock %}
+{% block extrastyle %}
+{{ block.super }}
+<link rel="icon" href="/static/assets/mark.svg" type="image/svg+xml">
+<style>
+  :root, html[data-theme] {
+    --primary:#2544c7; --secondary:#17191f; --header-bg:#15161a;
+    --header-branding-color:white; --accent:white;
+    --button-bg:#204cff; --default-button-bg:#204cff; --button-hover-bg:#1b38ac;
+    --default-button-hover-bg:#1b38ac;
+  }
+  #header { border-bottom:4px solid #204cff }
+  #branding #site-name { font-weight:700;letter-spacing:-.04em }
+  .module h2,.module caption { background:#223fae }
+</style>
+{% endblock %}

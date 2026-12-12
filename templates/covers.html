@@ -1,0 +1,89 @@
+{% if project.demo == 'logic' %}
+<svg viewBox="0 0 450 180" class="diagram">
+  <g fill="none" stroke="currentColor" stroke-width="4">
+    <path d="M0 52h155M0 128h155M300 90h150M135 24Q196 90 135 156Q260 156 306 90Q260 24 135 24ZM109 24Q170 90 109 156"/>
+    <circle cx="40" cy="52" r="8" fill="currentColor"/><circle cx="40" cy="128" r="8" fill="#1b1b1b"/>
+    <circle cx="405" cy="90" r="9" fill="currentColor"/>
+  </g>
+</svg>
+{% elif project.demo == 'signal' %}
+<svg viewBox="0 0 450 180" class="diagram" fill="none">
+  <defs><path id="sine-{{ project.pk }}" d="M-30 90q42-125 84 0t84 0t84 0t84 0t84 0t84 0" stroke="white" stroke-width="3"/></defs>
+  <use href="#sine-{{ project.pk }}" y="-21" opacity=".35"/>
+  <use href="#sine-{{ project.pk }}" y="-10" opacity=".6"/>
+  <use href="#sine-{{ project.pk }}"/>
+  <use href="#sine-{{ project.pk }}" y="10" opacity=".6"/>
+  <use href="#sine-{{ project.pk }}" y="21" opacity=".35"/>
+</svg>
+{% elif project.artwork == 'web' %}<span>&lt;/&gt;</span>
+{% else %}
+<svg class="diagram" viewBox="0 0 400 200" fill="none" aria-hidden="true">
+  {% if project.demo == "weather" %}
+    <circle cx="247" cy="86" r="79" fill="#ffdf63" />
+    <circle cx="247" cy="86" r="90" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 7"/>
+    <path d="M-20 210v-40q35-48 85-20a68 68 0 0 1 133-8q43-30 76 11a50 50 0 0 1 88 11l63-9v55" fill="#b8dfff"/>
+    <path d="M-5 210v-64A60 60 0 0 1 75 97a70 70 0 0 1 135 14q55-14 76 39a60 60 0 0 1 82 25h48v35" fill="#fff"/>
+    <g fill="#fff"><path d="M64 17q1 17 15 18-14 1-15 18-2-17-15-18 13-1 15-18M340 70q1 12 11 13-10 1-11 13-2-12-11-13 9-1 11-13"/></g>
+  {% elif project.artwork == "togx" %}
+    <g stroke="#438977" opacity=".55" stroke-width="2">
+      <circle cx="65" cy="177" r="130"/><circle cx="65" cy="177" r="105"/><circle cx="65" cy="177" r="80"/>
+      <circle cx="345" cy="12" r="142"/><circle cx="345" cy="12" r="118"/><circle cx="345" cy="12" r="94"/>
+    </g>
+    <path d="M-4 108Q22 188 97 166T242 162Q380 186 349 44" stroke="#abffd1" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path d="M352 24l-21 37 20-8 15 12Z" fill="#bfffd9"/>
+    <circle cx="98" cy="166" r="8" stroke="#bfffd9" stroke-width="4"/>
+    <text x="197" y="125" fill="#d5ffe7" text-anchor="middle" font-size="82" font-weight="850" letter-spacing="-6">TOGX</text>
+  {% elif project.demo == "timer" %}
+    <circle cx="200" cy="100" r="82" stroke="#b05032" stroke-width="17"/>
+    <path d="M200 18A82 82 0 1 1 121 122" stroke="#fffbdc" stroke-width="17" stroke-linecap="round"/>
+    <text x="200" y="114" fill="#fffbdc" font-size="47" font-weight="700" text-anchor="middle" letter-spacing="-2">25:00</text>
+    <g fill="#fffbdc"><path d="M44 78h25v7H44zm0 16h25v7H44zm0 16h25v7H44zm290-32 27 20-27 20z"/></g>
+  {% elif project.demo == "pixels" %}
+    <g transform="translate(104 4) scale(12)">
+      <path fill="#18132f" d="M5 1h6v1h2v2h1v2h1v4h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V6h1V4h1V2h2Z"/>
+      <path fill="#ffc9f7" d="M5 2h6v1h1v2h1v1h1v4h-1v1h-2v2h-1v1H6v-1H5v-2H3v-1H2V6h1V5h1V3h1Z"/>
+      <path fill="#18132f" d="M5 5h2v3H5zm4 0h2v3H9zm-5 4h1v1H4zm1 1h6v1H5zm6-1h1v1h-1z"/>
+    </g>
+    <path fill="#fff" d="M53 45h10v12h12v10H63v12H53V67H41V57h12zm280 75h10v12h12v10h-12v12h-10v-12h-12v-10h12z"/>
+  {% elif project.demo == "tasks" %}
+    <g transform="rotate(-7 200 100)">
+      <rect x="100" y="22" width="215" height="170" rx="15" fill="#135f54"/>
+      <rect x="88" y="12" width="215" height="170" rx="15" fill="#edfff1"/>
+      <path d="M172 56h98M172 99h80m-80 43h53" stroke="#125a51" stroke-width="10" stroke-linecap="round"/>
+      <path stroke="#139b71" stroke-width="8" d="m113 51 12 12 21-23m-33 54 12 12 21-23"/>
+      <rect x="116" y="129" width="23" height="23" rx="5" stroke="#139b71" stroke-width="5"/>
+    </g>
+  {% elif project.demo == "base" %}
+    <g fill="#8bfeac" font-family="monospace" font-size="28" font-weight="bold" text-anchor="middle">
+      <text x="200" y="40" opacity=".45">1010 1010 0011 0000</text>
+      <text x="200" y="173" opacity=".45">0100 1101 1111 0001</text>
+      <text x="200" y="117" font-size="48">255 → FF</text>
+    </g>
+  {% elif project.demo == "plane" %}
+    <path d="M-10 133 48 74l58 69 22-16 70 44 107-83 34 16 75-59v165H-10" fill="#95c8f9"/>
+    <path d="m-10 130 89 27 49-10 48 30 113-36 99-43 29 18v100H0" fill="#486ca9"/>
+    <g transform="translate(204 96) rotate(-18)">
+      <path d="M-164 9-21-12l14-13h14l14 13L164 9v9L20 7 9 28H-9L-20 7l-144 11Z" fill="#fff"/>
+      <path d="M-7 9-4-51h8L7 9l42 10v6h-98v-6Z" fill="#193888"/>
+      <circle cy="12" r="10" fill="#e87943"/>
+    </g>
+  {% elif project.demo == "station" %}
+    <rect x="58" y="24" width="284" height="152" rx="16" fill="#101924" stroke="#7292b9" stroke-width="3"/>
+    <g font-family="monospace" fill="#6df8ef" font-size="37">
+      <text x="82" y="82">26°C</text><text x="246" y="82">58%</text>
+    </g>
+    <path d="m79 136 34-22 33 18 48-33 40 25 24-11 39 19 24-32" stroke="#6df8ef" stroke-width="4"/>
+  {% elif project.demo == "resistor" %}
+    <g transform="rotate(-13 200 100)">
+      <path d="M-50 100h500" stroke="#fff" stroke-width="10"/>
+      <rect x="78" y="63" width="244" height="74" rx="34" fill="#ffde9c"/>
+      <rect x="64" y="52" width="76" height="96" rx="24" fill="#ffde9c"/>
+      <rect x="260" y="52" width="76" height="96" rx="24" fill="#ffde9c"/>
+      <path d="M115 52v96" stroke="#894121" stroke-width="17"/><path d="M164 63v74" stroke="#1a161d" stroke-width="17"/>
+      <path d="M208 63v74" stroke="#ef433b" stroke-width="17"/><path d="M287 52v96" stroke="#c39026" stroke-width="17"/>
+    </g>
+  {% elif project.demo == "rgb" %}
+    <g style="mix-blend-mode:screen"><circle cx="200" cy="69" r="65" fill="red"/><circle cx="157" cy="131" r="65" fill="#00ff00" style="mix-blend-mode:screen"/><circle cx="243" cy="131" r="65" fill="blue" style="mix-blend-mode:screen"/></g>
+  {% endif %}
+</svg>
+{% endif %}

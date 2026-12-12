@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block scripts %}
+<link rel="stylesheet" href="{% static 'projects.css' %}">
+<script src="{% static 'app.js' %}" defer></script>
+<script src="{% static 'projects.js' %}" defer></script>
+<script src="{% static 'plane.js' %}" defer></script>
+{% endblock %}
+{% block body %}
+    <main id="main">
+      <section id="home" class="hero wrap" aria-labelledby="name">
+        <div class="intro">
+          <p class="kicker greeting">Hello, I’m</p>
+          <h1 id="name">Chetan<br />Balpande<span>.</span></h1>
+          <p class="lead">{{ profile.headline }}</p>
+          <div class="actions">
+            <a class="btn blue" href="#experience"
+              >My journey <svg aria-hidden="true"><use href="#down" /></svg
+            ></a>
+            <a class="btn outline" href="{% static 'cv/Chetan-Balpande-CV.pdf' %}" download
+              >Download CV <svg aria-hidden="true"><use href="#download" /></svg
+            ></a>
+          </div>
+          <div class="social">
+            <a
+              aria-label="Chetan on GitHub"
+              href="{{ profile.github }}"
+              target="_blank"
+              rel="noopener"
+              ><svg aria-hidden="true"><use href="#github" /></svg
+            ></a>
+            <a
+              aria-label="Chetan on LinkedIn"
+              href="{{ profile.linkedin }}"
+              target="_blank"
+              rel="noopener"
+              ><svg aria-hidden="true"><use href="#linkedin" /></svg
+            ></a>
+            <i></i
+            ><span
+              ><svg aria-hidden="true"><use href="#pin" /></svg>Nagpur, India</span
+            >
+          </div>
+        </div>
+        <div class="art">
+          <svg
+            class="collage"
+            viewBox="0 0 660 630"
+            role="img"
+            aria-label="Black and white portrait of Chetan Balpande with a blue orbit"
+          >
+            <defs>
+              <clipPath id="cut">
+                <path
+                  d="M8 1220Q18 1115 37 1112L206 1040 308 990Q358 967 419 948L481 870 461 733Q436 710 417 660Q383 681 360 635L335 549Q322 491 350 504L359 509Q281 304 356 218Q371 177 453 134Q498 107 548 113Q676 64 753 161Q822 181 835 299L824 335 816 407 808 454Q841 437 853 476L865 550Q854 627 806 620L795 635 795 742 803 819Q830 845 840 863L905 908 953 925 1038 955 1190 1001 1260 1018Q1303 1026 1312 1077L1334 1189V1536H0Z"
+                />
+              </clipPath>
+              <clipPath id="rip">
+                <path
+                  d="M50 0H620V463L600 490 584 489 578 495 569 494 551 505 537 506 532 514 522 512 507 519 504 517 492 524 481 521 450 531 436 529 422 537 414 535 397 544 391 542 381 548 372 546 358 552 345 550 323 557 314 554 300 558 288 554 267 560 248 557 234 562 228 559 211 566 197 562 189 567 171 564 161 569 149 565 130 571 115 568 98 571 50 570Z"
+                />
+              </clipPath>
+              <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+                <circle cx="6.5" cy="6.5" r="1.65" />
+              </pattern>
+              <pattern id="paper" width="200" height="200" patternUnits="userSpaceOnUse">
+                <image width="200" height="200" href="{% static 'assets/grain.svg' %}" />
+              </pattern>
+              <path id="spark" d="M0-49Q4-4 40 0Q4 4 0 49Q-4 4-40 0Q-4-4 0-49" />
+            </defs>
+            <g class="backdrop">
+              <path d="M474 364h163v169H474z" fill="url(#dots)" />
+              <circle cx="330" cy="311" r="233" fill="var(--blue)" />
+              <circle cx="330" cy="311" r="233" fill="url(#paper)" opacity=".42" />
+            </g>
+            <g class="orbit" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M39 453C-3 354 534 109 617 203" />
+            </g>
+            <g clip-path="url(#rip)">
+              <g transform="translate(101 -5) scale(.376)" clip-path="url(#cut)">
+                <image class="photo" href="{% static 'assets/portrait.webp' %}" width="1334" height="1536" />
+                <rect width="1334" height="1536" fill="url(#paper)" opacity=".32" />
+              </g>
+            </g>
+            <g class="orbit" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M617 203C685 285 76 540 39 453" />
+              <circle cx="561" cy="289" r="9" fill="currentColor" />
+            </g>
+            <g class="stars">
+              <use href="#spark" transform="translate(118 148) rotate(10) scale(1.12)" />
+              <use href="#spark" transform="translate(168 100) rotate(10) scale(.45)" />
+            </g>
+            <g class="note" transform="translate(475 75) rotate(9)">
+              <text>That’s me!</text>
+              <path
+                d="M56 9C71 54 1 58-18 22M-21 43Q-24 21-19 20L3 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              class="scribble"
+              d="M59 552Q86 527 171 497Q181 495 170 504Q131 527 82 572Q76 580 93 573Q161 535 213 524Q217 524 206 533L131 597Q129 602 143 595Q179 575 201 572"
+              stroke="var(--blue)"
+              stroke-width="8.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+        </div>
+      </section>
+      <div class="strip" aria-label="Skills and interests">
+        <div class="strip-line">
+          <ul>{% for topic in profile.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <section id="about" class="wrap section split">
+        <div>
+          <p class="kicker">01 / About me</p>
+          <h2>From code <br />to circuits<span>.</span></h2>
+        </div>
+        <div class="bio">
+          {{ profile.about|linebreaks }}
+          <dl>
+            <div><dt>Hands-on</dt><dd>{{ profile.skills }}</dd></div>
+            <div><dt>Learning</dt><dd>{{ profile.learning }}</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="experience" class="wrap section">
+        <p class="kicker">02 / Experience &amp; education</p>
+        <h2>My journey<span>.</span></h2>
+        <div class="entries">
+          {% for entry in experience %}
+          <article>
+            <p class="type">{{ entry.category }}</p>
+            <div><h3>{{ entry.organization }}</h3><p class="role">{{ entry.role }}</p></div>
+            <p>{{ entry.description }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="projects" class="lab section">
+        <div class="wrap">
+          <p class="kicker">03 / Projects</p>
+          <h2>Project lab<span>.</span></h2>
+          {% if project_groups|length > 1 %}
+          <div class="gallery-filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" data-show="all" aria-pressed="true">All <span>{{ project_count }}</span></button>
+            {% for category, items in project_groups %}
+            <button type="button" data-show="{{ category.value }}" aria-pressed="false">{{ category.label }} <span>{{ items|length }}</span></button>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% for category, items in project_groups %}
+          <section class="project-group" data-group="{{ category.value }}" aria-labelledby="{{ category.value }}">
+            <h3 id="{{ category.value }}">{{ category.label }}</h3>
+            <div class="projects">
+              {% for project in items %}
+              <div class="project">
+                <div class="cover {{ project.artwork }}" aria-hidden="true">
+                  {% include "covers.html" %}
+                </div>
+                <p class="tools">{{ project.technologies }}</p>
+                <h4>{{ project.title }}</h4>
+                <p>{{ project.summary }}</p>
+                <div class="project-actions">
+                  {% if project.demo %}
+                  <button data-open="{{ project.demo }}" aria-haspopup="dialog" aria-label="Try {{ project.title }}">Try demo <svg aria-hidden="true"><use href="#out"/></svg></button>
+                  {% endif %}
+                  {% if project.website %}<a href="{{ project.website }}" target="_blank" rel="noopener" aria-label="Open {{ project.title }} in a new tab">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
+                  {% if project.repository %}<a href="{{ project.repository }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+          {% empty %}<p>See what I’m working on <a href="{{ profile.github }}">on GitHub ↗</a></p>{% endfor %}
+        </div>
+      </section>
+      {% include "demos.html" %}
+      <dialog class="lab" id="signal" aria-labelledby="signal-title">
+        <button class="close" aria-label="Close signal lab">×</button>
+        <h2 id="signal-title">Signal lab<span>.</span></h2>
+        <p>Change the waveform, frequency and amplitude to shape a one-second signal.</p>
+        <div class="console">
+            <div class="screen">
+              <svg
+                viewBox="0 0 600 260"
+                role="img"
+                aria-label="Live waveform over one second, scaled from minus two to plus two volts"
+              >
+                <defs>
+                  <pattern id="grid" width="30" height="30" y="10" patternUnits="userSpaceOnUse">
+                    <path d="M0 30V0H30" stroke="#fff" stroke-opacity=".24" fill="none" />
+                  </pattern>
+                </defs>
+                <rect y="10" width="600" height="240" fill="url(#grid)" />
+                <path d="M0 130h600" stroke="white" opacity=".5" stroke-dasharray="5 6" />
+                <path id="wave" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" />
+              </svg>
+              <div class="axis"><span>0 s</span><span>0.5 s</span><span>1 s</span></div>
+            </div>
+            <form id="signals">
+              <fieldset>
+                <legend>Waveform</legend>
+                <div class="switch">
+                  <label><input type="radio" name="shape" value="sine" checked /><span>Sine</span></label>
+                  <label><input type="radio" name="shape" value="square" /><span>Square</span></label>
+                  <label><input type="radio" name="shape" value="triangle" /><span>Triangle</span></label>
+                </div>
+              </fieldset>
+              <label for="frequency">Frequency <output id="hz" for="frequency">3 Hz</output></label>
+              <input id="frequency" type="range" min="1" max="12" value="3" />
+              <label for="amplitude">Amplitude <output id="volts" for="amplitude">1.5 V</output></label>
+              <input id="amplitude" type="range" min="0" max="2" step="0.1" value="1.5" />
+              <button type="reset">
+                Reset signal
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7" /></svg>
+              </button>
+            </form>
+          </div>
+      </dialog>
+      <dialog class="lab" id="logic" aria-labelledby="logic-title">
+        <button class="close" aria-label="Close logic gates">×</button>
+        <h2 id="logic-title">Logic gates<span>.</span></h2>
+        <p>Choose a gate, then toggle A and B. The highlighted row shows the current output.</p>
+        <div class="console">
+          <div class="gates">
+            <label for="gate">Gate</label>
+            <select id="gate">
+              <option>AND</option><option>OR</option><option>XOR</option>
+              <option>NAND</option><option>NOR</option><option>XNOR</option>
+            </select>
+            <div class="binary">
+              <button aria-pressed="true" id="input-a">A <b>1</b></button>
+              <button aria-pressed="false" id="input-b">B <b>0</b></button>
+            </div>
+            <div id="answer" role="status"></div>
+          </div>
+          <table><caption>Truth table</caption>
+            <thead><tr><th>A</th><th>B</th><th>Output</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </dialog>
+    </main>
+    <footer id="contact" class="wrap section">
+      <div class="contact-grid">
+        <div>
+          <p class="kicker">04 / Contact</p>
+          <h2>Let’s talk<span>.</span></h2>
+          <p>Working on a web app or an electronics project? I’d love to hear about it.</p>
+          <div class="actions">
+            <a class="btn outline" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="btn outline" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <form id="message-form" action="{% url 'contact' %}#contact" method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="field">
+            {{ field.label_tag }}{{ field }}
+            <small class="error" id="error-{{ field.name }}">{{ field.errors|join:' ' }}</small>
+          </div>
+          {% endfor %}
+          <button class="btn blue" type="submit">Send message <svg aria-hidden="true"><use href="#out"/></svg></button>
+          <p id="feedback" role="status">{{ form.non_field_errors|join:' ' }}{% for message in messages %}{{ message }}{% endfor %}</p>
+        </form>
+      </div>
+      <div class="bottom">
+        <span>© <span id="year">2026</span> Chetan Balpande</span
+        ><a href="#home"
+          >Back to top <svg aria-hidden="true"><use href="#down" /></svg
+        ></a>
+      </div>
+    </footer>
+{% endblock %}

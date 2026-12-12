@@ -1,0 +1,43 @@
+{% load static %}
+<svg class="chip-art" viewBox="0 0 460 330" aria-hidden="true">
+  <defs>
+    <pattern id="chip-grain" width="200" height="200" patternUnits="userSpaceOnUse"><image width="200" height="200" href="{% static 'assets/grain.svg' %}"/></pattern>
+    <pattern id="pad-grid" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="currentColor"/>
+    </pattern>
+    <g id="pins" stroke="currentColor" stroke-width="6" fill="none">
+      <path d="M0 0v24m15-24v24m15-24v24m15-24v24m15-24v24m15-24v24m15-24v24m15-24v24"/>
+    </g>
+    <path id="shine" d="M0-32Q3-3 28 0Q3 3 0 32Q-3 3-28 0Q-3-3 0-32"/>
+  </defs>
+  <g class="backdrop">
+    <rect x="305" y="28" width="121" height="97" fill="url(#pad-grid)"/>
+    <circle cx="235" cy="170" r="137" fill="#204cff"/>
+    <circle cx="235" cy="170" r="137" fill="url(#chip-grain)" opacity=".25"/>
+  </g>
+  <g class="circuit" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <path d="M29 157h53l33-34h68M72 206h35l31-31h48M36 244h54l36-36h60M278 142h71l34 34h53M295 188h45l40 40h34M268 218h47l51 51"/>
+    <circle cx="24" cy="157" r="5"/><circle cx="67" cy="206" r="5"/><circle cx="31" cy="244" r="5"/>
+    <circle cx="441" cy="176" r="5"/><circle cx="419" cy="228" r="5"/><circle cx="370" cy="273" r="5"/>
+  </g>
+  <g class="stars">
+    <use href="#shine" transform="translate(70 82) rotate(8)"/>
+    <use href="#shine" transform="translate(110 47) scale(.5)"/>
+    <use href="#shine" transform="translate(418 286) scale(.6)"/>
+  </g>
+  <g class="orbit">
+    <g transform="translate(234 165) rotate(-13)">
+      <g color="#131419">
+        <use href="#pins" x="-52" y="-101"/>
+        <use href="#pins" transform="rotate(90)" x="-52" y="-101"/>
+        <use href="#pins" transform="rotate(180)" x="-52" y="-101"/>
+        <use href="#pins" transform="rotate(270)" x="-52" y="-101"/>
+      </g>
+      <rect x="-81" y="-74" width="164" height="164" rx="17" fill="#111318"/>
+      <rect x="-82" y="-82" width="164" height="164" rx="17" fill="#f8f7f2" stroke="#131419" stroke-width="3"/>
+      <rect x="-62" y="-62" width="124" height="124" rx="8" fill="#181921"/>
+      <circle cx="-47" cy="-47" r="4" fill="#83adff"/>
+      <path d="M-49 2h25l9-26 17 53 12-41 7 14h28" stroke="#f8f7f2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
