@@ -25,3 +25,4 @@ Thumbs.db
 WEBSITE_AUDIT/automated_tests/node_modules/
 WEBSITE_AUDIT/
 HOSTING-CHECKLIST.md
+.vercel/
