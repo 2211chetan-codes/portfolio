@@ -1,7 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Tools &amp; components — Chetan Balpande{% endblock %}
+{% block og_title %}Tools &amp; components — Chetan Balpande{% endblock %}
+{% block twitter_title %}Tools &amp; components — Chetan Balpande{% endblock %}
 {% block description %}The boards, sensors, Spark-E components, engineering software and web technologies I know.{% endblock %}
+{% block og_description %}The boards, sensors, Spark-E components, engineering software and web technologies I know.{% endblock %}
+{% block twitter_description %}The boards, sensors, Spark-E components, engineering software and web technologies I know.{% endblock %}
+{% block head_extra %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{{ tools_ld }}</script>{% endblock %}
 {% block scripts %}<script src="{% static 'tools.js' %}" defer></script>{% endblock %}
 {% block body %}
   {% include "tool-icons.html" %}
@@ -14,7 +19,7 @@
       </div>
       {% include "chip.html" %}
     </div>
-    <div class="tool-controls" hidden>
+    <div class="tool-controls">
       <div class="filters" role="group" aria-label="Filter tools by category">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         {% for category, entries in groups %}

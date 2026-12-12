@@ -1,10 +1,10 @@
 <dialog class="lab demo" id="weather" aria-labelledby="weather-title">
-  <button class="close" aria-label="Close Weather app">×</button>
+  <button type="button" class="close" aria-label="Close Weather app">×</button>
   <h2 id="weather-title">Weather app<span>.</span></h2>
   <p>Search a city for current conditions and the next five days.</p>
   <form id="city-search" class="demo-row">
     <input type="search" name="city" aria-label="City name" required maxlength="90" value="Nagpur">
-    <button class="run">Search</button>
+    <button type="submit" class="run">Search</button>
   </form>
   <p id="weather-status" role="status"></p>
   <div id="conditions" hidden>
@@ -14,35 +14,35 @@
   <small>Weather and place data from <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo ↗</a></small>
 </dialog>
 <dialog class="lab demo" id="timer" aria-labelledby="timer-title">
-  <button class="close" aria-label="Close Focus timer">×</button>
+  <button type="button" class="close" aria-label="Close Focus timer">×</button>
   <h2 id="timer-title">Focus timer<span>.</span></h2>
   <p>Choose a session length. Your timer continues while you explore the portfolio.</p>
-  <div class="demo-row durations"><button data-min="25">Focus · 25 min</button><button data-min="5">Break · 5 min</button><button data-min="15">Break · 15 min</button></div>
+  <div class="demo-row durations"><button type="button" data-min="25">Focus · 25 min</button><button type="button" data-min="5">Break · 5 min</button><button type="button" data-min="15">Break · 15 min</button></div>
   <div class="clock-face" role="timer">25:00</div>
-  <div class="demo-row"><button class="run" id="timer-toggle">Start</button><button id="timer-reset">Reset</button><span id="timer-status" role="status"></span></div>
+  <div class="demo-row"><button type="button" class="run" id="timer-toggle">Start</button><button type="button" id="timer-reset">Reset</button><span id="timer-status" role="status"></span></div>
 </dialog>
 <dialog class="lab demo" id="tasks" aria-labelledby="tasks-title">
-  <button class="close" aria-label="Close Task tracker">×</button>
+  <button type="button" class="close" aria-label="Close Task tracker">×</button>
   <h2 id="tasks-title">Task tracker<span>.</span></h2>
   <p>Your tasks are saved in this browser.</p>
-  <form id="new-task" class="demo-row"><input aria-label="New task" placeholder="What needs doing?" required maxlength="120"><button class="run">Add</button></form>
+  <form id="new-task" class="demo-row"><input aria-label="New task" placeholder="What needs doing?" required maxlength="120"><button type="submit" class="run">Add</button></form>
   <ul id="task-list"></ul>
-  <div class="demo-row"><span id="task-count" role="status"></span><button id="clear-done">Clear completed</button></div>
+  <div class="demo-row"><span id="task-count" role="status"></span><button type="button" id="clear-done">Clear completed</button></div>
 </dialog>
 <dialog class="lab demo" id="pixels" aria-labelledby="pixels-title">
-  <button class="close" aria-label="Close Pixel studio">×</button>
+  <button type="button" class="close" aria-label="Close Pixel studio">×</button>
   <h2 id="pixels-title">Pixel studio<span>.</span></h2>
-  <p>Pick a colour, then tap or drag to draw. Export your design as a PNG.</p>
+  <p>Pick a colour, then tap, drag, or use arrow keys and Space to draw. Export your design as a PNG.</p>
   <div class="pixel-console">
-    <canvas id="pixel-canvas" width="512" height="512" aria-label="16 by 16 pixel drawing canvas"></canvas>
+    <canvas id="pixel-canvas" tabindex="0" width="512" height="512" aria-label="16 by 16 pixel drawing canvas. Use arrow keys to move and Space or Enter to paint."></canvas>
     <div><label>Ink <input type="color" value="#204cff" id="paint"></label>
     <div id="palette"></div>
-    <div class="demo-row"><button id="undo">Undo</button><button id="erase">Clear</button></div>
-    <div class="demo-row"><button id="export" class="run">Save PNG ↓</button></div></div>
+    <div class="demo-row"><button type="button" id="undo">Undo</button><button type="button" id="erase">Clear</button></div>
+    <div class="demo-row"><button type="button" id="export" class="run">Save PNG ↓</button></div></div>
   </div>
 </dialog>
 <dialog class="lab demo" id="base" aria-labelledby="base-title">
-  <button class="close" aria-label="Close Base converter">×</button>
+  <button type="button" class="close" aria-label="Close Base converter">×</button>
   <h2 id="base-title">Base converter<span>.</span></h2>
   <p>Enter a whole number in any field to update the other three.</p>
   <div class="numbers">
@@ -53,7 +53,7 @@
   </div><p id="base-status" role="status"></p>
 </dialog>
 <dialog class="lab demo" id="station" aria-labelledby="station-title">
-  <button class="close" aria-label="Close Weather station">×</button>
+  <button type="button" class="close" aria-label="Close Weather station">×</button>
   <h2 id="station-title">Weather station<span>.</span></h2>
   <p>Simulate an ESP32 reading a DHT22 sensor. Adjust the inputs and record a sample to see the last 12 readings.</p>
   <div class="device-grid">
@@ -64,21 +64,21 @@
       <polyline id="rh-plot" stroke="#74fff3" fill="none" stroke-width="3"/>
     </svg><small>Temperature 0–50 °C · Humidity 0–100%</small></div>
     <div><label for="temperature">Temperature<output for="temperature"></output></label><input id="temperature" type="range" min="0" max="50" value="26" data-unit="°C"><label for="humidity">Humidity<output for="humidity"></output></label><input id="humidity" type="range" min="0" max="100" value="58" data-unit="%">
-    <div class="demo-row"><button class="run" id="log-sample">Record sample</button><button id="station-reset">Reset</button></div>
+    <div class="demo-row"><button type="button" class="run" id="log-sample">Record sample</button><button type="button" id="station-reset">Reset</button></div>
     <small id="sample-count" role="status"></small></div></div>
 </dialog>
 <dialog class="lab demo" id="plane" aria-labelledby="plane-title">
-  <button class="close" aria-label="Close MPU6050 plane simulator">×</button>
+  <button type="button" class="close" aria-label="Close MPU6050 plane simulator">×</button>
   <h2 id="plane-title">MPU6050 plane simulator<span>.</span></h2>
   <p>Adjust simulated sensor angles to change the plane’s attitude. Use the sliders or arrow keys to pitch and roll.</p>
   <div class="device-grid">
-    <canvas id="flight" width="900" height="600" aria-label="A three-dimensional plane responding to pitch and roll"></canvas>
+    <canvas id="flight" tabindex="0" width="900" height="600" aria-label="A three-dimensional plane responding to pitch and roll. Focus canvas and use arrow keys to pitch and roll."></canvas>
     <div><label for="pitch">Pitch<output for="pitch"></output></label><input id="pitch" type="range" min="-40" max="40" value="8" data-unit="°"><label for="roll">Roll<output for="roll"></output></label><input id="roll" type="range" min="-80" max="80" value="20" data-unit="°">
-    <div class="demo-row"><button class="run" id="level">Level plane</button></div></div>
+    <div class="demo-row"><button type="button" class="run" id="level">Level plane</button></div></div>
     </div>
 </dialog>
 <dialog class="lab demo" id="resistor" aria-labelledby="resistor-title">
-  <button class="close" aria-label="Close Resistor decoder">×</button>
+  <button type="button" class="close" aria-label="Close Resistor decoder">×</button>
   <h2 id="resistor-title">Resistor decoder<span>.</span></h2>
   <p>Set each colour from left to right to read a four-band resistor.</p>
   <div id="component"><div><i></i><i></i><i></i><i></i></div></div>
@@ -86,12 +86,12 @@
   <div id="ohms" role="status"></div>
 </dialog>
 <dialog class="lab demo" id="rgb" aria-labelledby="rgb-title">
-  <button class="close" aria-label="Close RGB LED mixer">×</button>
+  <button type="button" class="close" aria-label="Close RGB LED mixer">×</button>
   <h2 id="rgb-title">RGB LED mixer<span>.</span></h2>
   <p>Set each channel from 0 to 255 to simulate pulse-width modulation. The percentages show the duty cycles.</p>
   <div class="device-grid">
     <div id="bulb"><div></div><span></span></div>
     <div><label for="red">Red<output for="red"></output></label><input id="red" type="range" min="0" max="255" value="45" data-unit=""><label for="green">Green<output for="green"></output></label><input id="green" type="range" min="0" max="255" value="128" data-unit=""><label for="blue">Blue<output for="blue"></output></label><input id="blue" type="range" min="0" max="255" value="255" data-unit="">
-    <div class="demo-row"><button class="run" id="random-rgb">Random colour</button></div></div>
+    <div class="demo-row"><button type="button" class="run" id="random-rgb">Random colour</button></div></div>
     </div>
 </dialog>

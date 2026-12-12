@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block head_extra %}
+<link rel="preload" href="{% static 'assets/portrait.webp' %}" as="image" type="image/webp" fetchpriority="high" />
+<script type="application/ld+json" nonce="{{ csp_nonce }}">{{ person_ld }}</script>
+{% endblock %}
 {% block scripts %}
 <link rel="stylesheet" href="{% static 'projects.css' %}">
 <script src="{% static 'app.js' %}" defer></script>
@@ -78,7 +82,7 @@
             </g>
             <g clip-path="url(#rip)">
               <g transform="translate(101 -5) scale(.376)" clip-path="url(#cut)">
-                <image class="photo" href="{% static 'assets/portrait.webp' %}" width="1334" height="1536" />
+                <image class="photo" href="{% static 'assets/portrait.webp' %}" width="1334" height="1536" fetchpriority="high" />
                 <rect width="1334" height="1536" fill="url(#paper)" opacity=".32" />
               </g>
             </g>
@@ -148,7 +152,7 @@
           <p class="kicker">03 / Projects</p>
           <h2>Project lab<span>.</span></h2>
           {% if project_groups|length > 1 %}
-          <div class="gallery-filters" role="group" aria-label="Filter projects" hidden>
+          <div class="gallery-filters" role="group" aria-label="Filter projects">
             <button type="button" data-show="all" aria-pressed="true">All <span>{{ project_count }}</span></button>
             {% for category, items in project_groups %}
             <button type="button" data-show="{{ category.value }}" aria-pressed="false">{{ category.label }} <span>{{ items|length }}</span></button>
@@ -169,10 +173,10 @@
                 <p>{{ project.summary }}</p>
                 <div class="project-actions">
                   {% if project.demo %}
-                  <button data-open="{{ project.demo }}" aria-haspopup="dialog" aria-label="Try {{ project.title }}">Try demo <svg aria-hidden="true"><use href="#out"/></svg></button>
+                  <button type="button" data-open="{{ project.demo }}" aria-haspopup="dialog" aria-label="Try demo: {{ project.title }}">Try demo <svg aria-hidden="true"><use href="#out"/></svg></button>
                   {% endif %}
-                  {% if project.website %}<a href="{{ project.website }}" target="_blank" rel="noopener" aria-label="Open {{ project.title }} in a new tab">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
-                  {% if project.repository %}<a href="{{ project.repository }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+                  {% if project.website %}<a href="{{ project.website }}" target="_blank" rel="noopener" aria-label="Live site: {{ project.title }} (opens in a new tab)">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
+                  {% if project.repository %}<a href="{{ project.repository }}" target="_blank" rel="noopener" aria-label="Source code: {{ project.title }} (opens in a new tab)">Source code ↗</a>{% endif %}
                 </div>
               </div>
               {% endfor %}
@@ -183,7 +187,7 @@
       </section>
       {% include "demos.html" %}
       <dialog class="lab" id="signal" aria-labelledby="signal-title">
-        <button class="close" aria-label="Close signal lab">×</button>
+        <button type="button" class="close" aria-label="Close signal lab">×</button>
         <h2 id="signal-title">Signal lab<span>.</span></h2>
         <p>Change the waveform, frequency and amplitude to shape a one-second signal.</p>
         <div class="console">
@@ -225,7 +229,7 @@
           </div>
       </dialog>
       <dialog class="lab" id="logic" aria-labelledby="logic-title">
-        <button class="close" aria-label="Close logic gates">×</button>
+        <button type="button" class="close" aria-label="Close logic gates">×</button>
         <h2 id="logic-title">Logic gates<span>.</span></h2>
         <p>Choose a gate, then toggle A and B. The highlighted row shows the current output.</p>
         <div class="console">
@@ -236,8 +240,8 @@
               <option>NAND</option><option>NOR</option><option>XNOR</option>
             </select>
             <div class="binary">
-              <button aria-pressed="true" id="input-a">A <b>1</b></button>
-              <button aria-pressed="false" id="input-b">B <b>0</b></button>
+              <button type="button" aria-pressed="true" id="input-a">A <b>1</b></button>
+              <button type="button" aria-pressed="false" id="input-b">B <b>0</b></button>
             </div>
             <div id="answer" role="status"></div>
           </div>
@@ -268,6 +272,7 @@
           </div>
           {% endfor %}
           <button class="btn blue" type="submit">Send message <svg aria-hidden="true"><use href="#out"/></svg></button>
+          <p class="form-note">Your name, email address and message are stored in the private site inbox only so Chetan can reply directly. No mailing lists or third-party tracking.</p>
           <p id="feedback" role="status">{{ form.non_field_errors|join:' ' }}{% for message in messages %}{{ message }}{% endfor %}</p>
         </form>
       </div>

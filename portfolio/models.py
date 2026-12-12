@@ -14,6 +14,22 @@ class Profile(models.Model):
     github = models.URLField(validators=[web_only])
     linkedin = models.URLField(validators=[web_only])
 
+    @classmethod
+    def load(cls):
+        """Return the stored profile or a safe unsaved fallback if none exists."""
+        profile = cls.objects.first()
+        if profile is not None:
+            return profile
+        return cls(
+            headline="Full-stack web developer and ECE student.",
+            about="",
+            skills="",
+            learning="",
+            highlights="",
+            github="https://github.com/",
+            linkedin="https://www.linkedin.com/",
+        )
+
     @property
     def topics(self):
         return [item.strip() for item in self.highlights.split(",") if item.strip()]
@@ -56,6 +72,7 @@ class Tool(PublishedItem):
     class Meta(PublishedItem.Meta):
         verbose_name = "tool or component"
         verbose_name_plural = "tools and components"
+        indexes = [models.Index(fields=["published", "position", "id"], name="tool_pub_pos_idx")]
 
     def __str__(self):
         return self.name
@@ -66,6 +83,9 @@ class Experience(PublishedItem):
     organization = models.CharField(max_length=140)
     role = models.CharField(max_length=140)
     description = models.TextField(max_length=900)
+
+    class Meta(PublishedItem.Meta):
+        indexes = [models.Index(fields=["published", "position", "id"], name="exp_pub_pos_idx")]
 
     def __str__(self):
         return self.organization
@@ -94,6 +114,9 @@ class Project(PublishedItem):
     website = models.URLField(blank=True, validators=[web_only])
     repository = models.URLField(blank=True, validators=[web_only])
 
+    class Meta(PublishedItem.Meta):
+        indexes = [models.Index(fields=["published", "position", "id"], name="proj_pub_pos_idx")]
+
     @property
     def artwork(self):
         if self.website.rstrip("/") == "https://togx.vercel.app":
@@ -117,6 +140,18 @@ class Message(models.Model):
 
     class Meta:
         ordering = ["-received"]
+        indexes = [
+            models.Index(fields=["-received"], name="msg_received_idx"),
+            models.Index(fields=["read", "-received"], name="msg_read_rec_idx"),
+        ]
+
+    def clean_fields(self, exclude=None):
+        excluded = set(exclude or ())
+        if "name" not in excluded:
+            self.name = (self.name or "").strip()
+        if "message" not in excluded:
+            self.message = (self.message or "").strip()
+        super().clean_fields(exclude=excluded)
 
     def __str__(self):
         return f"Message from {self.name}"

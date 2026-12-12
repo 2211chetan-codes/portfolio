@@ -4,7 +4,7 @@
 {% block extrastyle %}
 {{ block.super }}
 <link rel="icon" href="/static/assets/mark.svg" type="image/svg+xml">
-<style>
+<style nonce="{{ csp_nonce }}">
   :root, html[data-theme] {
     --primary:#2544c7; --secondary:#17191f; --header-bg:#15161a;
     --header-branding-color:white; --accent:white;

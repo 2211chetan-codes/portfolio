@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "functions": {
+    "portfolio/wsgi.py": {
+      "maxDuration": 30
+    }
+  }
+}

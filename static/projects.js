@@ -4,11 +4,10 @@
   const all = (selector) => [...document.querySelectorAll(selector)];
   const filters = $(".gallery-filters");
   if (filters) {
-    filters.hidden = false;
     const buttons = all("[data-show]");
     buttons.forEach((button) =>
       button.addEventListener("click", () => {
-        buttons.forEach((b) => b.setAttribute("aria-pressed", b === button));
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
         all(".project-group").forEach((group) => {
           group.hidden = button.dataset.show !== "all" && group.dataset.group !== button.dataset.show;
         });
@@ -126,7 +125,23 @@
   all('[data-open="weather"]').forEach((button) => button.addEventListener("click", forecast));
 
   // Persist an end timestamp so throttled browser tabs cannot slow the countdown.
-  const timer = load("timer", { duration: 1500, left: 1500, end: 0 });
+  const rawTimer = load("timer", null);
+  const timer = {
+    duration: Number.isFinite(rawTimer?.duration) && rawTimer.duration > 0 ? Math.floor(rawTimer.duration) : 1500,
+    left: Number.isFinite(rawTimer?.left) && rawTimer.left >= 0 ? Math.floor(rawTimer.left) : 1500,
+    end: Number.isFinite(rawTimer?.end) && rawTimer.end >= 0 ? rawTimer.end : 0,
+  };
+  if (timer.left > timer.duration) timer.left = timer.duration;
+
+  let timerInterval = 0;
+  function syncTimerInterval() {
+    if (timer.end && !timerInterval) {
+      timerInterval = setInterval(drawClock, 300);
+    } else if (!timer.end && timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = 0;
+    }
+  }
   function drawClock() {
     if (timer.end) {
       timer.left = Math.max(0, Math.ceil((timer.end - Date.now()) / 1000));
@@ -135,6 +150,7 @@
         save("timer", timer);
       }
     }
+    syncTimerInterval();
     $(".clock-face").textContent = [Math.floor(timer.left / 60), timer.left % 60]
       .map((v) => String(v).padStart(2, "0"))
       .join(":");
@@ -147,7 +163,7 @@
           ? "Resume"
           : "Restart";
     all("[data-min]").forEach((b) =>
-      b.setAttribute("aria-pressed", Number(b.dataset.min) * 60 === timer.duration),
+      b.setAttribute("aria-pressed", String(Number(b.dataset.min) * 60 === timer.duration)),
     );
   }
   function resetTime(duration) {
@@ -164,11 +180,11 @@
     drawClock();
   };
   drawClock();
-  setInterval(() => {
-    if (timer.end) drawClock();
-  }, 300);
 
-  let tasks = load("tasks", []);
+  const rawTasks = load("tasks", []);
+  let tasks = Array.isArray(rawTasks)
+    ? rawTasks.filter((t) => t && typeof t.text === "string").map((t) => ({ text: t.text, done: Boolean(t.done) }))
+    : [];
   function renderTasks() {
     const list = $("#task-list");
     list.replaceChildren();
@@ -183,6 +199,7 @@
         taskStatus();
       };
       const remove = document.createElement("button");
+      remove.type = "button";
       remove.setAttribute("aria-label", "Remove " + task.text);
       remove.textContent = "×";
       remove.onclick = () => {
@@ -222,9 +239,13 @@
     ctx = canvas.getContext("2d"),
     ink = $("#paint");
   let cells = Array(256).fill("#ffffff"),
-    pointer = null;
+    pointer = null,
+    cursorX = 0,
+    cursorY = 0,
+    cursorVisible = false,
+    pixelsInitialized = false;
   const history = [];
-  function drawPixels(grid = true) {
+  function drawPixels(grid = true, showCursor = cursorVisible) {
     cells.forEach((colour, i) => {
       ctx.fillStyle = colour;
       ctx.fillRect((i % 16) * 32, Math.floor(i / 16) * 32, 32, 32);
@@ -236,20 +257,28 @@
         ctx.fillRect(0, i * 32, 512, 1);
       }
     }
+    if (showCursor) {
+      ctx.strokeStyle = "#ed7033";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(cursorX * 32 + 2, cursorY * 32 + 2, 28, 28);
+    }
   }
   function snapshot() {
     history.push(cells.slice());
     if (history.length > 40) history.shift();
     $("#undo").disabled = false;
   }
-  function paint(event) {
-    const box = canvas.getBoundingClientRect();
-    const x = Math.floor(((event.clientX - box.left) / box.width) * 16);
-    const y = Math.floor(((event.clientY - box.top) / box.height) * 16);
+  function paintCell(x, y) {
     if (x >= 0 && x < 16 && y >= 0 && y < 16) {
       cells[y * 16 + x] = ink.value;
       drawPixels();
     }
+  }
+  function paint(event) {
+    const box = canvas.getBoundingClientRect();
+    const x = Math.floor(((event.clientX - box.left) / box.width) * 16);
+    const y = Math.floor(((event.clientY - box.top) / box.height) * 16);
+    paintCell(x, y);
   }
   canvas.onpointerdown = (e) => {
     if (pointer !== null) return;
@@ -264,6 +293,28 @@
   canvas.onlostpointercapture = () => {
     pointer = null;
   };
+  canvas.onfocus = () => {
+    cursorVisible = true;
+    drawPixels();
+  };
+  canvas.onblur = () => {
+    cursorVisible = false;
+    drawPixels();
+  };
+  canvas.onkeydown = (e) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (step) {
+      e.preventDefault();
+      cursorX = Math.max(0, Math.min(15, cursorX + step[0]));
+      cursorY = Math.max(0, Math.min(15, cursorY + step[1]));
+      cursorVisible = true;
+      drawPixels();
+    } else if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      snapshot();
+      paintCell(cursorX, cursorY);
+    }
+  };
   for (const [colour, name] of [
     ["#204cff", "Blue"],
     ["#161616", "Black"],
@@ -273,6 +324,7 @@
     ["#278661", "Green"],
   ]) {
     const b = document.createElement("button");
+    b.type = "button";
     b.style.background = colour;
     b.setAttribute("aria-label", name);
     b.onclick = () => {
@@ -292,18 +344,25 @@
     $("#undo").disabled = !history.length;
   };
   $("#export").onclick = () => {
-    drawPixels(false);
+    drawPixels(false, false);
     const link = document.createElement("a");
     link.download = "pixel-art.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
     drawPixels();
   };
-  drawPixels();
+  all('[data-open="pixels"]').forEach((button) =>
+    button.addEventListener("click", () => {
+      if (!pixelsInitialized) {
+        pixelsInitialized = true;
+        drawPixels();
+      }
+    }),
+  );
 
   const bases = all("[data-radix]");
   function convert(source) {
-    const text = source.value.trim();
+    const text = source.value.replace(/[\s_]+/g, "");
     const radix = +source.dataset.radix;
     const chars = "0123456789ABCDEF".slice(0, radix);
     const valid = text && [...text.toUpperCase()].every((c) => chars.includes(c));
@@ -328,6 +387,7 @@
     return val;
   }
   let samples = [];
+  let stationInitialized = false;
   function station() {
     const t = slider("temperature"),
       h = slider("humidity");
@@ -367,7 +427,14 @@
   $("#station-reset").onclick = resetStation;
   $("#log-sample").onclick = logSample;
   $("#station").oninput = station;
-  resetStation();
+  all('[data-open="station"]').forEach((button) =>
+    button.addEventListener("click", () => {
+      if (!stationInitialized) {
+        stationInitialized = true;
+        resetStation();
+      }
+    }),
+  );
 
   const bands = all(".bands select");
   const colours = [

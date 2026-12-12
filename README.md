@@ -36,4 +36,9 @@ Run `python manage.py test` for backend tests. The launcher applies migrations a
 
 ## Hosting
 
-The local launcher listens only on the loopback address. For deployment, use a Python host with persistent storage for `PORTFOLIO_DATA`. Configure `PORTFOLIO_HOSTS` with your comma-separated hostnames and `PORTFOLIO_HTTPS=1` for an HTTPS deployment. Run migrations and collectstatic before starting the WSGI application `portfolio.wsgi:application`. Set up the owner on that installation. Review the host's TLS, proxy, access controls, rate limiting and backup settings before publishing. The contact form currently allows five valid submissions per client address per ten minutes in the running process.
+The local launcher listens only on the loopback address. This repository supports both **Vercel (Fluid Compute)** (via `vercel.json` + `pyproject.toml`) and persistent-disk/container Python hosts (via `Procfile` + `Dockerfile`).
+
+- **Vercel:** Connect **Neon Postgres** (`DATABASE_URL`/`POSTGRES_URL`) and **Upstash Redis** (`REDIS_URL`/`KV_URL`) from the Vercel Marketplace, set `PORTFOLIO_SECRET_KEY`, run `migrate --noinput` + `createsuperuser` against the Postgres database, and deploy. See [DEPLOYMENT.md](DEPLOYMENT.md) for the exact commands.
+- **Persistent-Disk / Container Hosts:** Mount persistent storage for `PORTFOLIO_DATA`, set `PORTFOLIO_HOSTS`, `PORTFOLIO_SECRET_KEY`, `PORTFOLIO_HTTPS=1`, and `PORTFOLIO_TRUSTED_PROXIES=1`, run migrations and `collectstatic`, and serve `portfolio.wsgi:application` (see [DEPLOYMENT.md](DEPLOYMENT.md) and `.env.example`).
+
+Use `/health/` for readiness checks, and back up SQLite safely with `python manage.py backup_db` or PostgreSQL snapshots. The contact form limits requests per client IP to 5 valid messages and 15 POST attempts per 10 minutes, and admin login throttles repeated failed attempts.

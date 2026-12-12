@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Forbidden — Chetan Balpande{% endblock %}
+{% block body %}
+<main id="main" class="wrap section">
+  <p class="kicker">403 / Access denied</p>
+  <h1>Access denied<span>.</span></h1>
+  <p class="lead">You do not have permission to view this resource or your session expired. Refresh and try again.</p>
+  <div class="actions">
+    <a class="btn blue" href="{% url 'home' %}">Back to home</a>
+  </div>
+</main>
+{% endblock %}

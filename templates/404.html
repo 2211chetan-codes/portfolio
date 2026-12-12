@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Page not found — Chetan Balpande{% endblock %}
+{% block body %}
+<main id="main" class="wrap section">
+  <p class="kicker">404 / Not found</p>
+  <h1>Page not found<span>.</span></h1>
+  <p class="lead">The page you requested could not be found. It may have moved or been removed.</p>
+  <div class="actions">
+    <a class="btn blue" href="{% url 'home' %}">Back to home</a>
+    <a class="btn outline" href="{% url 'tools' %}">Tools &amp; components</a>
+  </div>
+</main>
+{% endblock %}

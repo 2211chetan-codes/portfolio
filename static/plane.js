@@ -1,4 +1,5 @@
 (() => {
+  "use strict";
   const panel = document.getElementById("plane");
   const canvas = panel.querySelector("canvas");
   const ctx = canvas.getContext("2d");
@@ -191,11 +192,15 @@
       frame = 0;
       angle = +pitch.value;
       bank = +roll.value;
-      draw();
-    } else if (!frame) frame = requestAnimationFrame(animate);
+      if (panel.open) draw();
+    } else if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
   }
   panel.addEventListener("input", update);
   panel.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, select, textarea, button")) return;
     const direction = {
       ArrowUp: [pitch, 2],
       ArrowDown: [pitch, -2],
@@ -215,7 +220,6 @@
   panel.addEventListener("close", update);
   document
     .querySelectorAll('[data-open="plane"]')
-    .forEach((button) => button.addEventListener("click", update));
+    .forEach((button) => button.addEventListener("click", () => requestAnimationFrame(update)));
   reduced.addEventListener("change", update);
-  update();
 })();

@@ -9,7 +9,18 @@
       content="{% block description %}Chetan Balpande, first-year ECE student at Ramdeobaba University in Nagpur. Explore my journey in Python, full-stack development and electronics, and try my interactive signal lab.{% endblock %}"
     />
     <meta name="theme-color" content="#f8f7f2" />
-    <script>
+    {% block canonical %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />{% endblock %}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chetan Balpande" />
+    <meta property="og:title" content="{% block og_title %}Chetan Balpande — ECE Student &amp; Developer{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}First-year ECE student at Ramdeobaba University in Nagpur. Explore my journey in Python, full-stack development and electronics.{% endblock %}" />
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'assets/portrait.webp' %}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{% block twitter_title %}Chetan Balpande — ECE Student &amp; Developer{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}First-year ECE student at Ramdeobaba University in Nagpur. Explore my journey in Python, full-stack development and electronics.{% endblock %}" />
+    <script nonce="{{ csp_nonce }}">
+      document.documentElement.classList.add("js");
       try {
         const choice = localStorage.getItem("portfolio-theme");
         if (choice === "dark" || choice === "light") document.documentElement.dataset.theme = choice;
@@ -19,6 +30,8 @@
       }
     </script>
     <link rel="icon" href="{% static 'assets/mark.svg' %}" type="image/svg+xml" />
+    <link rel="preload" href="{% static 'assets/dm-sans.woff2' %}" as="font" type="font/woff2" crossorigin />
+    {% block head_extra %}{% endblock %}
     <link rel="stylesheet" href="{% static 'styles.css' %}" />
     <script src="{% static 'shared.js' %}" defer></script>
     {% block scripts %}{% endblock %}
@@ -51,22 +64,22 @@
     </svg>
     <header>
       <div class="wrap bar">
-        <a href="{% if on_tools %}{% url 'home' %}{% endif %}#home" class="brand" aria-label="Chetan Balpande, home">CB<span>.</span></a>
+        <a href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#home" class="brand" aria-label="CB. — Chetan Balpande, home">CB<span>.</span></a>
         <nav id="navigation" aria-label="Main">
-          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#home" {% if not on_tools %}aria-current="location"{% endif %}>Home</a>
-          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#about">About</a>
-          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#experience">Experience</a>
-          <a href="{% if on_tools %}{% url 'home' %}{% endif %}#projects">Projects</a>
+          <a href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#home" {% if request.path == '/' %}aria-current="location"{% endif %}>Home</a>
+          <a href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#about">About</a>
+          <a href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#experience">Experience</a>
+          <a href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#projects">Projects</a>
           <a href="{% url 'tools' %}" {% if on_tools %}aria-current="page"{% endif %}>Tools</a>
         </nav>
         <button id="theme" aria-label="Switch to dark mode" type="button">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg>
           <svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-        <a class="btn dark" href="{% if on_tools %}{% url 'home' %}{% endif %}#contact"
+        <a class="btn dark" href="{% if request.path != '/' %}{% url 'home' %}{% endif %}#contact"
           >Let’s talk <svg aria-hidden="true"><use href="#out" /></svg
         ></a>
-        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">
+        <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">
           <span></span><span></span>
         </button>
       </div>

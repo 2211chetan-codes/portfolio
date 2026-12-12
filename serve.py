@@ -36,4 +36,4 @@ if __name__ == "__main__":
         if "--open" in sys.argv:
             from threading import Timer
             Timer(1.0, webbrowser.open, args=["http://127.0.0.1:5173/"]).start()
-        serve(application, host="127.0.0.1", port=5173, max_request_body_size=262144)
+        serve(application, host="127.0.0.1", port=5173, max_request_body_size=262144, ident="")

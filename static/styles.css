@@ -43,6 +43,7 @@ body::after {
   opacity: 0.085;
   pointer-events: none;
   z-index: 30;
+  will-change: transform;
 }
 h1,
 h2,
@@ -715,6 +716,8 @@ footer.section {
   nav {
     display: none;
     position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     background: var(--paper);
     padding: 10px 6vw 25px;
     top: 100%;
@@ -1038,6 +1041,12 @@ tr[aria-current] {
 .error {
   color: #9f2727;
 }
+.form-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 #feedback {
   margin-top: 14px;
   font-size: 15px;
@@ -1194,7 +1203,9 @@ html[data-theme="dark"] #theme .moon,
 html:not([data-theme="dark"]) #theme .sun {
   display: none;
 }
-[hidden] {
+[hidden],
+html:not(.js) .tool-controls,
+html:not(.js) .gallery-filters {
   display: none !important;
 }
 @media (max-width: 900px) {

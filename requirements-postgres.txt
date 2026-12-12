@@ -1,0 +1,3 @@
+# PostgreSQL and Redis drivers are now included in requirements.txt so both
+# Vercel and traditional hosts share one dependency list.
+-r requirements.txt

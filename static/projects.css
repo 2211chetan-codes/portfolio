@@ -115,6 +115,15 @@
 .cover.rgb {
   background-color: #181821;
 }
+.cover.rgb svg g,
+.cover.rgb svg circle {
+  mix-blend-mode: screen;
+}
+#pixel-canvas:focus-visible,
+#flight:focus-visible {
+  outline: 3px solid #ed7033;
+  outline-offset: 4px;
+}
 .project h4 {
   font-size: clamp(26px, 2.32vw, 38px);
   font-weight: 675;
