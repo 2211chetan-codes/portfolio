@@ -19,3 +19,4 @@ staticfiles/
 WEBSITE_AUDIT/
 HOSTING-CHECKLIST.md
 *.cmd
+output/

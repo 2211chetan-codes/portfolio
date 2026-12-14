@@ -29,3 +29,4 @@ HOSTING-CHECKLIST.md
 *.cmd
 Dockerfile
 .dockerignore
+output/

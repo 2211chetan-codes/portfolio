@@ -25,7 +25,7 @@ A production-hardened full-stack portfolio built with **Django 6**, **PostgreSQL
   - Manage **Profile**, **Experiences**, **Projects**, and **Tools** dynamically without code edits.
   - Visitor contact submissions are validated, stored directly in the database under **Messages** (no external email relay needed), and surfaced in Django Admin.
 - **Responsive Design & Accessibility**
-  - System-aware light/dark theme toggle, semantic landmarks, keyboard-accessible modal dialogs and canvases, responsive desktop/mobile layout, and built-in PDF CV download ([Chetan-Balpande-CV.pdf](output/pdf/Chetan-Balpande-CV.pdf)).
+  - System-aware light/dark theme toggle, semantic landmarks, keyboard-accessible modal dialogs and canvases, and a responsive desktop/mobile layout.
 
 ---
 
@@ -57,7 +57,6 @@ A production-hardened full-stack portfolio built with **Django 6**, **PostgreSQL
 │   └── wsgi.py                # Production WSGI entrypoint (`application` / `app`)
 ├── static/                    # Modular CSS, vanilla JS demos, SVG marks & fonts
 ├── templates/                 # Base layout, home, tools, demo dialogs & error pages
-├── output/pdf/                # Downloadable CV PDF
 ├── DEPLOYMENT.md              # Vercel, PaaS & Docker production deployment runbook
 ├── Dockerfile & Procfile      # Container / Render / Railway deployment options
 ├── pyproject.toml & vercel.json

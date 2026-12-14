@@ -124,7 +124,7 @@ TIME_ZONE = "Asia/Kolkata"
 USE_TZ = True
 
 STATIC_URL = "/static/"
-STATICFILES_DIRS = [BASE_DIR / "static", ("cv", BASE_DIR / "output" / "pdf")]
+STATICFILES_DIRS = [BASE_DIR / "static"]
 _default_static_root = BASE_DIR / "staticfiles" if IS_VERCEL else DATA_DIR / "staticfiles"
 STATIC_ROOT = Path(os.getenv("PORTFOLIO_STATIC_ROOT", _default_static_root))
 STORAGES = {
@@ -135,9 +135,7 @@ WHITENOISE_MAX_AGE = 86400
 
 
 def _whitenoise_headers(headers, path, url):
-    if "/cv/" in url:
-        headers["Cache-Control"] = "public, max-age=60, must-revalidate"
-    elif "/assets/" in url:
+    if "/assets/" in url:
         headers["Cache-Control"] = "public, max-age=2592000"
 
 

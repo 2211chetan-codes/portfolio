@@ -8,6 +8,7 @@ from io import StringIO
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
@@ -27,7 +28,9 @@ class PortfolioTests(TestCase):
         self.assertContains(response, "Ramdeobaba University")
         self.assertContains(response, 'data-open="signal"')
         self.assertContains(response, 'data-open="logic"')
-        self.assertContains(response, "/static/cv/Chetan-Balpande-CV.pdf")
+        self.assertNotContains(response, "Download CV")
+        self.assertNotContains(response, "Chetan-Balpande-CV.pdf")
+        self.assertIsNone(finders.find("cv/Chetan-Balpande-CV.pdf"))
 
     def test_tools_inventory(self):
         self.assertContains(self.client.get("/"), 'href="/tools/"')
